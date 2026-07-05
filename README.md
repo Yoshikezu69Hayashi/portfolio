@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Warm Neon на Deep Charcoal
 
-## Getting Started
+> Визуальный язык: тёмный фон + тёплые неоновые акценты (coral, lime, purple)
 
-First, run the development server:
+## 🚀 Технологии
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router + Turbopack)
+- **React 19** + **TypeScript**
+- **Tailwind CSS v4** (дизайн-токены)
+- **Framer Motion** (UI анимации)
+- **GSAP** (scroll-driven сцены)
+- **Lucide Icons** (SVG иконки)
+
+## 🎨 Дизайн-система
+
+| Токен | Hex | Использование |
+|---|---|---|
+| `--color-bg-primary` | `#141210` | Deep charcoal фон |
+| `--color-bg-surface` | `#1E1B18` | Карточки, elevated bg |
+| `--color-fg-primary` | `#FAF5EE` | Основной текст |
+| `--color-accent-coral` | `#FF6B5B` | Primary accent |
+| `--color-accent-lime` | `#C6F24E` | Labels, highlights |
+| `--color-accent-purple` | `#9D7AFF` | Telegram link, secondary |
+
+## 📂 Структура
+
+```
+app/
+├── [slug]/page.tsx          # Динамические страницы проектов
+├── layout.tsx               # Корневой layout с Navigation
+├── not-found.tsx            # Кастомная 404
+└── page.tsx                 # Главная (hero + проекты)
+
+src/
+├── components/
+│   ├── Navigation.tsx       # Navbar с ссылками
+│   ├── ProjectCard.tsx      # Карточка проекта
+│   └── Footer.tsx           # Футер с контактами
+├── data/
+│   ├── projects.ts          # Данные проектов
+│   ├── types.ts             # TypeScript типы
+│   └── contact.ts           # Контакты
+└── projects/
+    └── CowProject.tsx       # Лендинг коровьего проекта
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Установка
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Открой [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## 📦 Деплой
 
-To learn more about Next.js, take a look at the following resources:
+Проект готов к деплою на **Vercel**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+vercel --prod
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Проекты
 
-## Deploy on Vercel
+### Cow Landing (`/cow`)
+Минималистичный лендинг с AI-иллюстрациями и scroll-story.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Секции:**
+- Hero с манифестом
+- About (4 карточки с illustrations)
+- Breeds (3 породы коров)
+- Products (6 продуктов)
+- CTA с Telegram ссылкой
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Контакты:**
+- Telegram: [@webproggramer](https://t.me/webproggramer)
+- GitHub: [Yoshikezu69Hayashi](https://github.com/Yoshikezu69Hayashi)
+
+## 📋 Roadmap
+
+Смотри [ROADMAP.md](./ROADMAP.md) для полного списка задач.
+
+## 🤝 Contributing
+
+Приветствуются PR и issues!
+
+## 📄 License
+
+MIT

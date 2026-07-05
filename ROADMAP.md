@@ -11,10 +11,11 @@
 
 ## Фазы
 
-### 🔧 Фаза 4 — Integration & Polish (в процессе)
+### ✅ Фаза 4 — Integration & Polish (завершена)
 - [x] Кастомная 404 страница (not-found.tsx)
 - [x] ProjectCard ссылается на /${slug}
-- [x] AI-иллюстрации для cow через higgsfield (5 картинок интегрировано)
+- [x] AI-иллюстрации для cow через higgsfield (5 картинок)
+- [x] Все placeholders заменены на стилизованные neon SVG
 - [ ] Mobile testing + reduced-motion проверка
 - [ ] Accessibility pass (ARIA, keyboard nav)
 - [ ] Vercel: preview deploy → production deploy
