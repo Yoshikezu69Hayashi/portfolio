@@ -14,7 +14,7 @@
 ### 🔧 Фаза 4 — Integration & Polish (в процессе)
 - [x] Кастомная 404 страница (not-found.tsx)
 - [x] ProjectCard ссылается на /${slug}
-- [ ] AI-иллюстрации для cow через higgsfield MCP (ждём подключения)
+- [x] AI-иллюстрации для cow через higgsfield (5 картинок интегрировано)
 - [ ] Mobile testing + reduced-motion проверка
 - [ ] Accessibility pass (ARIA, keyboard nav)
 - [ ] Vercel: preview deploy → production deploy

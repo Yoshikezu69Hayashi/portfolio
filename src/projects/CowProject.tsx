@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -75,64 +75,6 @@ function useCounter(target: number, duration = 2000) {
   return { value, ref };
 }
 
-/* ─── AI illustration placeholder ───────────────────────────── */
-
-function IllustrationPlaceholder({
-  label,
-  aspectRatio = '1/1',
-  color = 'var(--color-accent-lime)',
-  className = '',
-}: {
-  label: string;
-  aspectRatio?: string;
-  color?: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-xl flex items-center justify-center ${className}`}
-      style={{
-        aspectRatio,
-        background: `linear-gradient(135deg, ${color}11, ${color}05)`,
-        border: `1px dashed ${color}44`,
-      }}
-    >
-      {/* Glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at 50% 50%, ${color}22, transparent 70%)`,
-        }}
-        aria-hidden
-      />
-
-      {/* Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(45deg, ${color} 0, ${color} 1px, transparent 1px, transparent 16px)`,
-        }}
-        aria-hidden
-      />
-
-      <div className="relative text-center px-4">
-        <span
-          className="block text-xs font-medium mb-1"
-          style={{ color, fontFamily: 'var(--font-mono)', letterSpacing: '0.1em' }}
-        >
-          AI illustration
-        </span>
-        <span
-          className="block text-[10px]"
-          style={{ color: 'var(--color-fg-dim)', fontFamily: 'var(--font-mono)' }}
-        >
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /* ─── Project Navbar ────────────────────────────────────────── */
 
 function CowNav() {
@@ -149,12 +91,20 @@ function CowNav() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-14">
           <a href="#top" className="flex items-center gap-2 group">
-            <IllustrationPlaceholder
-              label="cow logo"
-              aspectRatio="1/1"
-              color="var(--color-accent-lime)"
-              className="w-8 h-8 !rounded-lg"
-            />
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{
+                background: 'rgba(198, 242, 78, 0.12)',
+                border: '1px solid rgba(198, 242, 78, 0.3)',
+              }}
+            >
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+                <ellipse cx="12" cy="13" rx="5" ry="4" fill="var(--color-accent-lime)" opacity="0.5" />
+                <circle cx="16" cy="9" r="3" fill="var(--color-accent-lime)" opacity="0.7" />
+                <path d="M13 7 L12 5" stroke="var(--color-accent-lime)" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M18 7 L19 5" stroke="var(--color-accent-lime)" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </div>
             <span
               className="display font-bold text-lg neon-text-lime"
               style={{ color: 'var(--color-accent-lime)' }}
@@ -242,6 +192,157 @@ function CowNav() {
 
 /* ─── Main Component ────────────────────────────────────────── */
 
+/* ─── Neon SVG illustrations for placeholders ─────────────── */
+
+function NeonBreedCard({
+  variant,
+  color,
+}: {
+  variant: 'holstein' | 'angus' | 'jersey';
+  color: string;
+}) {
+  return (
+    <div
+      className="relative overflow-hidden w-full flex items-center justify-center"
+      style={{
+        aspectRatio: '3/4',
+        background: `linear-gradient(180deg, ${color}08 0%, ${color}15 100%)`,
+      }}
+    >
+      {/* Ambient glow */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-1/3"
+        style={{
+          background: `radial-gradient(ellipse at 50% 100%, ${color}30, transparent 70%)`,
+        }}
+        aria-hidden
+      />
+
+      <svg viewBox="0 0 200 240" className="w-3/4 h-3/4 relative z-10" fill="none">
+        {variant === 'holstein' && (
+          <>
+            {/* Holstein - spotted cow silhouette */}
+            <ellipse cx="100" cy="140" rx="60" ry="45" fill={color} opacity="0.15" />
+            <ellipse cx="100" cy="140" rx="60" ry="45" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Head */}
+            <circle cx="145" cy="110" r="25" fill={color} opacity="0.2" />
+            <circle cx="145" cy="110" r="25" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Spots */}
+            <circle cx="85" cy="135" r="12" fill={color} opacity="0.4" />
+            <circle cx="115" cy="150" r="8" fill={color} opacity="0.4" />
+            {/* Horns */}
+            <path d="M130 90 Q135 75 140 85" stroke={color} strokeWidth="2" opacity="0.6" />
+            <path d="M155 90 Q160 75 165 85" stroke={color} strokeWidth="2" opacity="0.6" />
+            {/* Legs */}
+            <line x1="75" y1="175" x2="70" y2="210" stroke={color} strokeWidth="3" opacity="0.6" />
+            <line x1="125" y1="175" x2="130" y2="210" stroke={color} strokeWidth="3" opacity="0.6" />
+          </>
+        )}
+        {variant === 'angus' && (
+          <>
+            {/* Angus - beefy solid cow */}
+            <ellipse cx="100" cy="145" rx="70" ry="50" fill={color} opacity="0.2" />
+            <ellipse cx="100" cy="145" rx="70" ry="50" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Head */}
+            <ellipse cx="155" cy="115" rx="22" ry="28" fill={color} opacity="0.25" />
+            <ellipse cx="155" cy="115" rx="22" ry="28" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Muscular lines */}
+            <path d="M60 140 Q100 120 140 140" stroke={color} strokeWidth="1" opacity="0.4" />
+            {/* Legs - thicker */}
+            <line x1="70" y1="185" x2="65" y2="215" stroke={color} strokeWidth="4" opacity="0.7" />
+            <line x1="130" y1="185" x2="135" y2="215" stroke={color} strokeWidth="4" opacity="0.7" />
+          </>
+        )}
+        {variant === 'jersey' && (
+          <>
+            {/* Jersey - smaller elegant cow */}
+            <ellipse cx="100" cy="150" rx="50" ry="38" fill={color} opacity="0.15" />
+            <ellipse cx="100" cy="150" rx="50" ry="38" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Head - smaller, more refined */}
+            <ellipse cx="140" cy="120" rx="18" ry="24" fill={color} opacity="0.2" />
+            <ellipse cx="140" cy="120" rx="18" ry="24" stroke={color} strokeWidth="2" opacity="0.8" />
+            {/* Big eyes */}
+            <circle cx="135" cy="115" r="4" fill={color} opacity="0.6" />
+            <circle cx="147" cy="115" r="4" fill={color} opacity="0.6" />
+            {/* Udder hint */}
+            <ellipse cx="100" cy="185" rx="15" ry="8" fill={color} opacity="0.3" />
+            {/* Legs */}
+            <line x1="75" y1="180" x2="72" y2="210" stroke={color} strokeWidth="2.5" opacity="0.6" />
+            <line x1="125" y1="180" x2="128" y2="210" stroke={color} strokeWidth="2.5" opacity="0.6" />
+          </>
+        )}
+      </svg>
+
+      {/* Label */}
+      <span
+        className="absolute bottom-4 left-0 right-0 text-center text-xs font-medium"
+        style={{ color, fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', opacity: 0.7 }}
+      >
+        {variant === 'holstein' ? 'Голштинская' : variant === 'angus' ? 'Абердин-ангусская' : 'Джерсейская'}
+      </span>
+    </div>
+  );
+}
+
+function NeonProductIcon({ product }: { product: string }) {
+  const color = 'var(--color-accent-lime)';
+  const icons: Record<string, ReactNode> = {
+    'Молоко': (
+      <path d="M40 25 L45 15 L55 15 L60 25 L60 70 Q60 80 50 80 Q40 80 40 70 Z" stroke={color} strokeWidth="2" fill={color} fillOpacity="0.15" />
+    ),
+    'Сыр': (
+      <>
+        <path d="M30 50 L50 30 L70 50 L70 70 L30 70 Z" stroke={color} strokeWidth="2" fill={color} fillOpacity="0.15" />
+        <circle cx="45" cy="55" r="3" fill={color} opacity="0.5" />
+        <circle cx="55" cy="60" r="2" fill={color} opacity="0.5" />
+        <circle cx="50" cy="50" r="2.5" fill={color} opacity="0.5" />
+      </>
+    ),
+    'Мороженое': (
+      <>
+        <path d="M40 45 L50 75 L60 45" stroke={color} strokeWidth="2" fill={color} fillOpacity="0.1" />
+        <circle cx="50" cy="35" r="15" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="2" />
+        <circle cx="50" cy="25" r="10" fill={color} fillOpacity="0.15" stroke={color} strokeWidth="1.5" />
+      </>
+    ),
+    'Масло': (
+      <>
+        <rect x="30" y="40" width="40" height="25" rx="3" fill={color} fillOpacity="0.15" stroke={color} strokeWidth="2" />
+        <line x1="50" y1="40" x2="50" y2="65" stroke={color} strokeWidth="1" opacity="0.4" />
+        <rect x="35" y="35" width="30" height="5" rx="2" fill={color} fillOpacity="0.3" />
+      </>
+    ),
+    'Йогурт': (
+      <>
+        <path d="M35 35 Q35 30 40 30 L60 30 Q65 30 65 35 L60 70 Q60 75 55 75 L45 75 Q40 75 40 70 Z" stroke={color} strokeWidth="2" fill={color} fillOpacity="0.15" />
+        <ellipse cx="50" cy="30" rx="15" ry="3" fill={color} fillOpacity="0.3" />
+      </>
+    ),
+    'Сметана': (
+      <>
+        <path d="M30 40 Q30 35 35 35 L65 35 Q70 35 70 40 L65 65 Q65 70 60 70 L40 70 Q35 70 35 65 Z" stroke={color} strokeWidth="2" fill={color} fillOpacity="0.15" />
+        <ellipse cx="50" cy="35" rx="20" ry="4" fill={color} fillOpacity="0.25" />
+        <path d="M50 30 L50 25 L55 22" stroke={color} strokeWidth="1.5" opacity="0.5" />
+      </>
+    ),
+  };
+
+  return (
+    <div
+      className="relative w-full flex items-center justify-center mb-3"
+      style={{
+        aspectRatio: '1/1',
+        background: 'radial-gradient(circle at 50% 50%, var(--color-accent-lime)08, transparent 70%)',
+        borderRadius: 'var(--radius-md)',
+      }}
+    >
+      <svg viewBox="0 0 100 100" className="w-12 h-12">
+        {icons[product] || null}
+      </svg>
+    </div>
+  );
+}
+
 export default function CowProject() {
   const counter1 = useCounter(950);
   const counter2 = useCounter(800);
@@ -276,16 +377,30 @@ export default function CowProject() {
               animate="visible"
             >
               <motion.div variants={fadeUp}>
-                <span
-                  className="inline-block px-4 py-1 rounded-full text-sm font-bold"
+                <div
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full"
                   style={{
-                    background: 'rgba(198, 242, 78, 0.1)',
-                    color: 'var(--color-accent-lime)',
-                    border: '1px solid rgba(198, 242, 78, 0.2)',
+                    background: 'rgba(198, 242, 78, 0.08)',
+                    border: '1px solid rgba(198, 242, 78, 0.25)',
+                    boxShadow: '0 0 20px rgba(198, 242, 78, 0.1)',
                   }}
                 >
-                  ✨ Добро пожаловать на ферму ✨
-                </span>
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none">
+                    <ellipse cx="12" cy="14" rx="5" ry="4" fill="var(--color-accent-lime)" opacity="0.4" />
+                    <circle cx="16" cy="10" r="2.5" fill="var(--color-accent-lime)" opacity="0.6" />
+                    <path d="M9 18 L8.5 21" stroke="var(--color-accent-lime)" strokeWidth="1.5" opacity="0.6" />
+                    <path d="M15 18 L15.5 21" stroke="var(--color-accent-lime)" strokeWidth="1.5" opacity="0.6" />
+                  </svg>
+                  <span
+                    className="text-sm font-medium"
+                    style={{
+                      color: 'var(--color-accent-lime)',
+                      letterSpacing: '0.02em',
+                    }}
+                  >
+                    Добро пожаловать на ферму
+                  </span>
+                </div>
               </motion.div>
 
               <motion.h1
@@ -610,9 +725,9 @@ export default function CowProject() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { name: 'Голштинская', country: 'Нидерланды', text: 'Самая распространённая молочная порода. До 10 000 литров молока в год!', color: 'var(--color-accent-coral)' },
-              { name: 'Абердин-ангусская', country: 'Шотландия', text: 'Лучшая мясная порода. Мраморное мясо высочайшего качества.', color: 'var(--color-accent-lime)' },
-              { name: 'Джерсейская', country: 'Великобритания', text: 'Молоко — самое жирное (до 7%)! Идеально для сливок и сыра.', color: 'var(--color-accent-purple)' },
+              { name: 'Голштинская', country: 'Нидерланды', text: 'Самая распространённая молочная порода. До 10 000 литров молока в год!', color: 'var(--color-accent-coral)', variant: 'holstein' as const },
+              { name: 'Абердин-ангусская', country: 'Шотландия', text: 'Лучшая мясная порода. Мраморное мясо высочайшего качества.', color: 'var(--color-accent-lime)', variant: 'angus' as const },
+              { name: 'Джерсейская', country: 'Великобритания', text: 'Молоко — самое жирное (до 7%)! Идеально для сливок и сыра.', color: 'var(--color-accent-purple)', variant: 'jersey' as const },
               { name: 'Холмогорская', country: 'Россия', text: 'Отечественная порода! Неприхотливая, морозостойкая, отличные удои.', color: 'var(--color-accent-coral)', image: IMG.kholmogory, alt: 'Холмогорская корова в тёплом неоновом свете' },
             ].map((breed, i) => (
               <motion.div
@@ -636,12 +751,7 @@ export default function CowProject() {
                     />
                   </div>
                 ) : (
-                  <IllustrationPlaceholder
-                    label={`${breed.name} breed`}
-                    aspectRatio="3/4"
-                    color={breed.color}
-                    className="rounded-none"
-                  />
+                  <NeonBreedCard variant={breed.variant!} color={breed.color} />
                 )}
                 <div className="p-5">
                   <h3
@@ -712,12 +822,7 @@ export default function CowProject() {
                     border: '1px solid var(--color-border-default)',
                   }}
                 >
-                  <IllustrationPlaceholder
-                    label={item.toLowerCase()}
-                    aspectRatio="1/1"
-                    color="var(--color-accent-lime)"
-                    className="mb-3"
-                  />
+                  <NeonProductIcon product={item} />
                   <h3
                     className="font-bold text-sm mb-0.5"
                     style={{ color: 'var(--color-fg-primary)' }}
@@ -783,12 +888,32 @@ export default function CowProject() {
             />
 
             <motion.div variants={fadeUp} className="relative z-10">
-              <IllustrationPlaceholder
-                label="CTA cow illustration"
-                aspectRatio="1/1"
-                color="var(--color-accent-lime)"
-                className="w-32 h-32 mx-auto mb-6 !rounded-full"
-              />
+              <div
+                className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden flex items-center justify-center"
+                style={{
+                  background: 'radial-gradient(circle, rgba(198, 242, 78, 0.08), transparent 70%)',
+                  border: '1px solid rgba(198, 242, 78, 0.2)',
+                }}
+              >
+                <svg viewBox="0 0 100 100" className="w-20 h-20" fill="none">
+                  {/* Neon cow silhouette */}
+                  <ellipse cx="45" cy="58" rx="22" ry="16" fill="var(--color-accent-lime)" opacity="0.2" />
+                  <ellipse cx="45" cy="58" rx="22" ry="16" stroke="var(--color-accent-lime)" strokeWidth="1.5" opacity="0.8" />
+                  {/* Head */}
+                  <circle cx="65" cy="45" r="10" fill="var(--color-accent-lime)" opacity="0.25" />
+                  <circle cx="65" cy="45" r="10" stroke="var(--color-accent-lime)" strokeWidth="1.5" opacity="0.8" />
+                  {/* Horns */}
+                  <path d="M58 38 Q55 30 58 33" stroke="var(--color-accent-lime)" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M72 38 Q75 30 72 33" stroke="var(--color-accent-lime)" strokeWidth="1.5" strokeLinecap="round" />
+                  {/* Legs */}
+                  <line x1="32" y1="70" x2="30" y2="82" stroke="var(--color-accent-lime)" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="58" y1="70" x2="60" y2="82" stroke="var(--color-accent-lime)" strokeWidth="2" strokeLinecap="round" />
+                  {/* Eye */}
+                  <circle cx="68" cy="43" r="2" fill="var(--color-accent-lime)" opacity="0.8" />
+                  {/* Heart */}
+                  <path d="M78 55 Q80 50 83 53 Q86 50 88 55 L83 62 Z" fill="var(--color-accent-coral)" opacity="0.6" />
+                </svg>
+              </div>
 
               <h2
                 className="display text-4xl md:text-5xl mb-4"
