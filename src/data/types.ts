@@ -54,8 +54,8 @@ export interface Project {
   repoUrl?: string | null;
   /** Превью-изображение (AI-сгенерированное через higgsfield или screenshot) */
   previewImage: string;
-  /** Ключевая идея проекта */
-  thesis: ProjectThesis;
+  /** Ключевые идеи проекта (1–4 тезиса для display на странице) */
+  thesis: ProjectThesis[];
   /** Статус проекта */
   status: ProjectStatus;
   /** Порядок в сетке карточек (меньше = раньше) */
