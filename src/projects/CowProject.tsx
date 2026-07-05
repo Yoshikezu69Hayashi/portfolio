@@ -6,9 +6,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { projects } from '@/src/data/projects';
 
-/* ─── AI illustration URL (higgsfield MCP) ──────────────────── */
-const HERO_COW_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084302_221c5c39-7613-4e68-9bec-1b531a7705cd.png';
+/* ─── AI illustration URLs (higgsfield MCP) ─────────────────── */
+const IMG = {
+  hero: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084302_221c5c39-7613-4e68-9bec-1b531a7705cd.png',
+  grazing: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084758_32a364c0-90b7-4b47-960c-b3e631731779.png',
+  friends: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084801_32e113b2-c60a-403f-b56b-261d21afea95.png',
+  intellect: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084803_ee4a449b-252b-4284-ae3a-5c21a893a06e.png',
+  kholmogory: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084806_95409bf0-4797-4617-9e49-7bb386e98236.png',
+} as const;
 
 /* ─── Animations ────────────────────────────────────────────── */
 
@@ -376,7 +381,7 @@ export default function CowProject() {
               <div className="relative">
                 <div className="relative w-[280px] md:w-[380px] overflow-hidden rounded-2xl" style={{ aspectRatio: '4/5' }}>
                   <Image
-                    src={HERO_COW_URL}
+                    src={IMG.hero}
                     alt="Стилизованная корова в неоновом пасторальном пейзаже"
                     fill
                     sizes="(max-width: 768px) 280px, 380px"
@@ -448,20 +453,20 @@ export default function CowProject() {
               {
                 title: 'Травоядный гигант',
                 text: 'Взрослая корова весит от 400 до 1200 кг и съедает до 100 кг растительной пищи в день. Их пищеварительная система — настоящее чудо природы.',
-                placeholder: 'cow grazing — neon pasture',
-                color: 'var(--color-accent-lime)',
+                image: IMG.grazing,
+                alt: 'Корова пасётся на неоновом пастбище',
               },
               {
                 title: 'Верные друзья',
                 text: 'Коровы образуют крепкие дружеские связи и могут держать обиду годами. У каждой есть лучший друг, а разлука с ним вызывает серьёзный стресс.',
-                placeholder: 'two cows bonding',
-                color: 'var(--color-accent-coral)',
+                image: IMG.friends,
+                alt: 'Две коровы касаются головами — знак дружбы',
               },
               {
                 title: 'Удивительный интеллект',
                 text: 'Коровы запоминают лица, решают задачи, испытывают любопытство. Их интеллект сравним с интеллектом собаки или маленького ребёнка.',
-                placeholder: 'cow thinking — brain glow',
-                color: 'var(--color-accent-purple)',
+                image: IMG.intellect,
+                alt: 'Корова со светящимся паттерном мозга',
               },
             ].map((card, i) => (
               <motion.div
@@ -473,12 +478,15 @@ export default function CowProject() {
                 className="rounded-2xl overflow-hidden group"
                 style={{ background: 'var(--color-bg-surface)' }}
               >
-                <IllustrationPlaceholder
-                  label={card.placeholder}
-                  aspectRatio="16/10"
-                  color={card.color}
-                  className="rounded-none"
-                />
+                <div className="relative overflow-hidden" style={{ aspectRatio: '3/2' }}>
+                  <Image
+                    src={card.image}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="p-6">
                   <h3
                     className="display text-xl mb-3"
@@ -605,7 +613,7 @@ export default function CowProject() {
               { name: 'Голштинская', country: 'Нидерланды', text: 'Самая распространённая молочная порода. До 10 000 литров молока в год!', color: 'var(--color-accent-coral)' },
               { name: 'Абердин-ангусская', country: 'Шотландия', text: 'Лучшая мясная порода. Мраморное мясо высочайшего качества.', color: 'var(--color-accent-lime)' },
               { name: 'Джерсейская', country: 'Великобритания', text: 'Молоко — самое жирное (до 7%)! Идеально для сливок и сыра.', color: 'var(--color-accent-purple)' },
-              { name: 'Холмогорская', country: 'Россия', text: 'Отечественная порода! Неприхотливая, морозостойкая, отличные удои.', color: 'var(--color-accent-coral)' },
+              { name: 'Холмогорская', country: 'Россия', text: 'Отечественная порода! Неприхотливая, морозостойкая, отличные удои.', color: 'var(--color-accent-coral)', image: IMG.kholmogory, alt: 'Холмогорская корова в тёплом неоновом свете' },
             ].map((breed, i) => (
               <motion.div
                 key={i}
@@ -617,12 +625,24 @@ export default function CowProject() {
                 className="rounded-2xl overflow-hidden text-center"
                 style={{ background: 'var(--color-bg-surface)' }}
               >
-                <IllustrationPlaceholder
-                  label={`${breed.name} breed`}
-                  aspectRatio="1/1"
-                  color={breed.color}
-                  className="rounded-none"
-                />
+                {breed.image ? (
+                  <div className="relative overflow-hidden" style={{ aspectRatio: '3/4' }}>
+                    <Image
+                      src={breed.image}
+                      alt={breed.alt || breed.name}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <IllustrationPlaceholder
+                    label={`${breed.name} breed`}
+                    aspectRatio="3/4"
+                    color={breed.color}
+                    className="rounded-none"
+                  />
+                )}
                 <div className="p-5">
                   <h3
                     className="display font-bold text-lg mb-1"
