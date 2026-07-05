@@ -1,9 +1,14 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { projects } from '@/src/data/projects';
+
+/* ─── AI illustration URL (higgsfield MCP) ──────────────────── */
+const HERO_COW_URL =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_3FqH7xqOJ5wOB4lLuOL40SMzg79/hf_20260705_084302_221c5c39-7613-4e68-9bec-1b531a7705cd.png';
 
 /* ─── Animations ────────────────────────────────────────────── */
 
@@ -369,12 +374,26 @@ export default function CowProject() {
               transition={{ duration: 0.8, delay: 0.3, ease: EASE_OUT }}
             >
               <div className="relative">
-                <IllustrationPlaceholder
-                  label="hero cow — warm neon pastoral"
-                  aspectRatio="4/5"
-                  color="var(--color-accent-lime)"
-                  className="w-[280px] md:w-[380px] !rounded-2xl"
-                />
+                <div className="relative w-[280px] md:w-[380px] overflow-hidden rounded-2xl" style={{ aspectRatio: '4/5' }}>
+                  <Image
+                    src={HERO_COW_URL}
+                    alt="Стилизованная корова в неоновом пасторальном пейзаже"
+                    fill
+                    sizes="(max-width: 768px) 280px, 380px"
+                    priority
+                    className="object-cover"
+                  />
+                  {/* Subtle neon glow overlay */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 50% 70%, rgba(198, 242, 78, 0.12) 0%, transparent 60%)',
+                      mixBlendMode: 'overlay',
+                    }}
+                    aria-hidden
+                  />
+                </div>
 
                 {/* Decorative dots (will be images later) */}
                 <div
