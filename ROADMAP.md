@@ -11,9 +11,10 @@
 
 ## Фазы
 
-### ⬜ Фаза 4 — Integration & Polish
-- [ ] Связать главную → cow project (hover/preview)
-- [ ] AI-иллюстрации для cow через higgsfield MCP
+### 🔧 Фаза 4 — Integration & Polish (в процессе)
+- [x] Кастомная 404 страница (not-found.tsx)
+- [x] ProjectCard ссылается на /${slug}
+- [ ] AI-иллюстрации для cow через higgsfield MCP (ждём подключения)
 - [ ] Mobile testing + reduced-motion проверка
 - [ ] Accessibility pass (ARIA, keyboard nav)
 - [ ] Vercel: preview deploy → production deploy
