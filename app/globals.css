@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/*
+ * ═══════════════════════════════════════════════════════════════
+ *  VALERII — PORTFOLIO DESIGN SYSTEM
+ *  Visual language: Warm Neon on Deep Charcoal
+ *  Palette derived from ui-ux-pro-max §6 + frontend-design brief
+ * ═══════════════════════════════════════════════════════════════
+ *
+ *  Тёплый неон: контраст тёплых акцентов (coral, lime, purple)
+ *  на глубоком charcoal с лёгким коричневым undertone.
+ *  Не холодный tech-dark, а "тёплая ночь в неоновом городе".
+ *
+ */
+
+/* ─── Design tokens ─────────────────────────────────────────── */
+
+@theme {
+  /* Color system */
+  --color-bg-primary: #141210;
+  --color-bg-surface: #1E1B18;
+  --color-bg-elevated: #282320;
+  --color-bg-subtle: #332D28;
+
+  --color-fg-primary: #FAF5EE;
+  --color-fg-muted: #A8A29C;
+  --color-fg-dim: #6B645C;
+
+  --color-accent-coral: #FF6B5B;
+  --color-accent-lime: #C6F24E;
+  --color-accent-purple: #9D7AFF;
+  --color-accent-coral-soft: #FF8A7D;
+  --color-accent-lime-soft: #D4F57A;
+  --color-accent-purple-soft: #B79BFF;
+
+  /* Borders & strokes */
+  --color-border-default: #2F2A25;
+  --color-border-strong: #463F38;
+  --color-border-subtle: #231F1B;
+
+  /* Effects */
+  --color-glow-coral: rgba(255, 107, 91, 0.35);
+  --color-glow-lime: rgba(198, 242, 78, 0.25);
+  --color-glow-purple: rgba(157, 122, 255, 0.35);
+
+  /* Typography system — Space Grotesk + IBM Plex Sans + JetBrains Mono */
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Type scale (using 1.25 — major third) */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+  --text-4xl: 2.5rem;    /* 40px */
+  --text-5xl: 3.25rem;   /* 52px */
+  --text-6xl: 4.5rem;    /* 72px */
+  --text-7xl: 6rem;      /* 96px */
+
+  /* Tracking */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-body: 0em;
+  --tracking-label: 0.04em;
+  --tracking-wide: 0.12em;
+
+  /* Spacing rhythm (4pt grid) */
+  --spacing-section: 8rem;    /* 128px между секциями */
+  --spacing-block: 4rem;      /* 64px внутри секций */
+  --spacing-element: 1.5rem;  /* 24px между элементами */
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-enter: 600ms;
+
+  /* Border radius system */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow-coral: 0 0 40px rgba(255, 107, 91, 0.3);
+  --shadow-glow-lime: 0 0 40px rgba(198, 242, 78, 0.25);
+  --shadow-glow-purple: 0 0 40px rgba(157, 122, 255, 0.3);
+}
+
+/* ─── Base styles ───────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-fg-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  letter-spacing: var(--tracking-body);
+}
+
+/* ─── Focus states (WCAG 2.2 — visible focus) ───────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-coral);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-accent-lime);
+  color: var(--color-bg-primary);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-coral);
+}
+
+/* ─── Utility classes ────────────────────────────────────────── */
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  font-weight: 600;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+}
+
+.label-accent {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-accent-lime);
+  font-weight: 500;
+}
+
+.neon-text-coral {
+  color: var(--color-accent-coral);
+  text-shadow: 0 0 20px var(--color-glow-coral);
+}
+
+.neon-text-lime {
+  color: var(--color-accent-lime);
+  text-shadow: 0 0 20px var(--color-glow-lime);
+}
+
+.neon-text-purple {
+  color: var(--color-accent-purple);
+  text-shadow: 0 0 20px var(--color-glow-purple);
+}
+
+/* Gradient utility for hero accents */
+.gradient-warm {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-coral) 0%,
+    var(--color-accent-purple) 50%,
+    var(--color-accent-lime) 100%
+  );
+}
+
+/* Noise texture overlay — subtle grain for warmth */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+}

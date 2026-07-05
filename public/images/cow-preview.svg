@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#16241A"/>
+      <stop offset="100%" stop-color="#0E1A0F"/>
+    </radialGradient>
+    <radialGradient id="glow-lime" cx="30%" cy="40%" r="35%">
+      <stop offset="0%" stop-color="#C6F24E" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#C6F24E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-coral" cx="70%" cy="65%" r="30%">
+      <stop offset="0%" stop-color="#FF6B5B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FF6B5B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow-lime)"/>
+  <rect width="1600" height="1000" fill="url(#glow-coral)"/>
+  <!-- Grid lines -->
+  <g stroke="#C6F24E" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="333" x2="1600" y2="333"/>
+    <line x1="0" y1="666" x2="1600" y2="666"/>
+    <line x1="533" y1="0" x2="533" y2="1000"/>
+    <line x1="1066" y1="0" x2="1066" y2="1000"/>
+  </g>
+  <!-- Abstract cow silhouette (geometric) -->
+  <g transform="translate(800 500)" opacity="0.35">
+    <ellipse cx="0" cy="0" rx="280" ry="180" fill="#C6F24E"/>
+    <circle cx="-200" cy="-120" r="90" fill="#C6F24E"/>
+    <ellipse cx="-230" cy="-170" rx="14" ry="24" fill="#0E1A0F"/>
+    <ellipse cx="-170" cy="-170" rx="14" ry="24" fill="#0E1A0F"/>
+  </g>
+  <!-- Label -->
+  <g transform="translate(90 880)" font-family="monospace" font-size="20" fill="#C6F24E" opacity="0.6">
+    <text>project / 01  ·  бурёнка  ·  2026</text>
+  </g>
+</svg>
