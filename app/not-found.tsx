@@ -8,7 +8,10 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
+    <div
+      className="min-h-screen flex items-center justify-center px-6"
+      role="main"
+    >
       {/* Background glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -42,7 +45,7 @@ export default function NotFound() {
           className="display text-2xl mb-3"
           style={{ color: 'var(--color-fg-primary)' }}
         >
-          Страница потерялась
+          Страница не найдена
         </h1>
 
         <p
@@ -60,11 +63,12 @@ export default function NotFound() {
             color: 'var(--color-bg-primary)',
           }}
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft aria-hidden size={16} />
           Вернуться на главную
         </Link>
 
         <motion.p
+          aria-hidden
           className="mt-12 text-xs"
           style={{
             color: 'var(--color-fg-dim)',

@@ -50,7 +50,10 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════════
           HERO — манифест
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative min-h-screen flex items-end pb-24 md:pb-32 overflow-hidden">
+      <section
+        aria-label="Манифест"
+        className="relative min-h-screen flex items-end pb-24 md:pb-32 overflow-hidden"
+      >
         {/* Gradient accents (ambient) */}
         <div
           className="absolute top-0 -right-[30%] w-[900px] h-[900px] rounded-full blur-[160px] opacity-30 pointer-events-none"
@@ -145,8 +148,9 @@ export default function HomePage() {
               {manifesto.subheadline}
             </motion.p>
 
-            {/* Scroll hint */}
+            {/* Scroll hint (decorative — hidden from SR) */}
             <motion.div
+              aria-hidden
               variants={fadeUp}
               className="mt-16 flex items-center gap-6"
             >
@@ -169,7 +173,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════════
           РАБОТЫ — сетка проектов
           ═══════════════════════════════════════════════════════════════ */}
-      <section id="works" className="relative py-24 md:py-32">
+      <section id="works" aria-label="Проекты" className="relative py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-16">
           {/* Section header */}
           <div className="mb-16 md:mb-20 flex items-end justify-between gap-6">
@@ -242,6 +246,7 @@ export default function HomePage() {
           ФИЛОСОФИЯ
           ═══════════════════════════════════════════════════════════════ */}
       <section
+        aria-label="Философия"
         className="relative py-24 md:py-32 border-t"
         style={{ borderColor: 'var(--color-border-default)' }}
       >

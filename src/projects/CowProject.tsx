@@ -82,6 +82,7 @@ function CowNav() {
 
   return (
     <nav
+      aria-label="Коровий навигатор"
       className="fixed top-0 left-0 right-0 z-40 backdrop-blur-lg"
       style={{
         background: 'rgba(20, 18, 16, 0.85)',
@@ -353,7 +354,10 @@ export default function CowProject() {
       <CowNav />
 
       {/* ═══════════ HERO ═══════════ */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-14">
+      <section
+        aria-label="Корова на пастбище — герой"
+        className="relative min-h-screen flex items-center overflow-hidden pt-14"
+      >
         {/* Background */}
         <div
           className="absolute inset-0"
@@ -533,7 +537,7 @@ export default function CowProject() {
       </section>
 
       {/* ═══════════ ABOUT ═══════════ */}
-      <section id="about" className="py-24">
+      <section id="about" aria-label="О коровах" className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-16"
@@ -620,7 +624,7 @@ export default function CowProject() {
       </section>
 
       {/* ═══════════ FACTS ═══════════ */}
-      <section id="facts" className="py-24" style={{ background: 'var(--color-bg-surface)' }}>
+      <section id="facts" aria-label="Интересные факты" className="py-24" style={{ background: 'var(--color-bg-surface)' }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-16"
@@ -692,7 +696,7 @@ export default function CowProject() {
       </section>
 
       {/* ═══════════ BREEDS ═══════════ */}
-      <section id="breeds" className="py-24">
+      <section id="breeds" aria-label="Породы коров" className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-16"
@@ -777,7 +781,7 @@ export default function CowProject() {
       </section>
 
       {/* ═══════════ PRODUCTS ═══════════ */}
-      <section id="products" className="py-24" style={{ background: 'var(--color-bg-surface)' }}>
+      <section id="products" aria-label="Продукты" className="py-24" style={{ background: 'var(--color-bg-surface)' }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-16"
@@ -865,7 +869,7 @@ export default function CowProject() {
       </section>
 
       {/* ═══════════ CTA ═══════════ */}
-      <section id="cta" className="py-24">
+      <section id="cta" aria-label="Призыв к действию" className="py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial="hidden"

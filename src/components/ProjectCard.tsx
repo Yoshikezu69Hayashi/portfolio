@@ -39,7 +39,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         ease: [0.22, 1, 0.36, 1] as const,
       }}
     >
-      <Link href={`/${slug}`} className="group block h-full">
+      <Link
+        href={`/${slug}`}
+        className="group block h-full"
+        aria-label={`${title} — ${summary}`}
+      >
         <motion.div
           className="relative h-full rounded-2xl overflow-hidden transition-transform"
           style={{ background: 'var(--color-bg-surface)' }}
@@ -138,8 +142,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
             {/* ─── Текст карточки ─── */}
             <div className="relative flex-1 flex flex-col p-6 md:p-7 gap-4">
-              {/* Заголовок + summary */}
-              <div className="flex-1">
+              {/* Заголовок + summary (скрыт от SR — aria-label на Link достаточно) */}
+              <div aria-hidden className="flex-1">
                 <h3
                   className="display text-2xl md:text-3xl mb-3 transition-colors duration-[var(--duration-fast)]"
                   style={{ color: 'var(--color-fg-primary)' }}

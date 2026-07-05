@@ -19,6 +19,7 @@ export function Navigation() {
     <header className="fixed top-0 left-0 right-0 z-50">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-16">
         <nav
+          aria-label="Основная навигация"
           className="flex items-center justify-between py-5 border-b"
           style={{ borderColor: 'var(--color-border-default)' }}
         >
@@ -107,6 +108,7 @@ function NavLink({
   return (
     <Link
       href={href}
+      aria-current={active ? 'page' : undefined}
       className="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-[var(--duration-fast)]"
       style={{
         color: active ? 'var(--color-fg-primary)' : 'var(--color-fg-muted)',
@@ -121,6 +123,7 @@ function NavLink({
       {children}
       {active && (
         <motion.span
+          aria-hidden
           className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
           style={{ background: 'var(--color-accent-coral)' }}
           layoutId="active-dot"

@@ -44,12 +44,13 @@ export function Footer() {
 
           {/* Средняя: навигация */}
           <nav className="md:col-start-3" aria-label="Контакты">
-            <h3
-              className="label mb-4"
+            <span
+              className="label mb-4 block"
               style={{ color: 'var(--color-fg-dim)' }}
+              aria-hidden
             >
               Связаться
-            </h3>
+            </span>
             <ul className="space-y-2.5">
               <li>
                 <a

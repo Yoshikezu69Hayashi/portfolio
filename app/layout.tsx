@@ -83,7 +83,15 @@ export default function RootLayout({
       lang="ru"
       className={`${manrope.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Skip-to-content link for keyboard users (hidden until focused) */}
+        <a href="#main-content" className="skip-link">
+          Перейти к содержимому
+        </a>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+      </body>
     </html>
   );
 }
